@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { pageSeo, type Locale } from "@/app/site-data";
-import { catalogCopy, catalogGroups, formatPrice, fromPrice, fwProducts, pricePer, productsInGroup } from "@/app/catalog-data";
+import { catalogCopy, catalogGroups, formatPrice, fwProducts, priceLine, productsInGroup } from "@/app/catalog-data";
 import { homeLab, homeServices } from "@/app/home-data";
 import { breadcrumbJsonLd, pageUrl } from "@/app/seo";
 import { JsonLd } from "@/components/shared/JsonLd";
@@ -69,7 +69,7 @@ export function ProductsHubPage({ locale }: { locale: Locale }) {
                       ))}
                     </ul>
                     <span className="rd-pcard-more">
-                      <span className="rd-mono">{catalogCopy.from[locale]} ฿{formatPrice(fromPrice(product))}{pricePer(product, locale)}</span>
+                      <span className="rd-mono">{priceLine(product, locale)}</span>
                       <span className="rd-circ sm" aria-hidden="true">↗</span>
                     </span>
                   </div>

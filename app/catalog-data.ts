@@ -6,7 +6,7 @@
 // and on Fastwork together so the two never disagree.
 // Images are fictional sample screens (labelled on the page) — never real client data.
 
-import { elearningDemoUrl, type ProductIcon } from "@/app/site-data";
+import { elearningDemoUrl, recruitDemoUrl, type ProductIcon } from "@/app/site-data";
 
 type L = { th: string; en: string };
 /** One deliverable line, [Thai, English]. */
@@ -43,8 +43,9 @@ export type FwProduct = {
   seo: { title: L; description: L };
   /** This product's own Fastwork listing (same tiers and prices). */
   fastworkUrl?: string;
-  /** Quote-based product: tiers show "ask us" instead of prices; `from` is the starting price per `per`. */
-  quote?: { from: number; per: L };
+  /** Quote-based product: tiers show "ask us" instead of prices; `from` is the starting price per `per`
+   *  (leave both out when the owner has not set a starting price — the page then says "ask us"). */
+  quote?: { from?: number; per?: L };
   /** Public try-it demo for this product. */
   demoUrl?: string;
 };
@@ -59,10 +60,10 @@ export const fastwork = {
 
 export const catalogCopy = {
   eyebrow: { th: "Products / สินค้า", en: "Products" },
-  title: { th: "10 สินค้า จัดเป็น 4 กลุ่มงาน — เลือกแพ็กเกจที่ใช่ได้เลย", en: "10 products in 4 groups — pick the tier that fits" },
+  title: { th: "11 สินค้า จัดเป็น 4 กลุ่มงาน — เลือกแพ็กเกจที่ใช่ได้เลย", en: "11 products in 4 groups — pick the tier that fits" },
   body: {
-    th: "ทุกสินค้ามี 3 แพ็กเกจ (Basic / Standard / Premium) เป็นงานชนิดเดียวกัน ต่างกันที่ขนาดและปริมาณงาน และมีประกาศชื่อเดียวกันบน Fastwork ด้วยแพ็กเกจและราคาเดียวกัน (ยกเว้นระบบ E-Learning ที่เสนอราคาตามฟีเจอร์) คุยขอบเขตกับเราก่อนสั่งซื้อได้เสมอ",
-    en: "Every product comes in 3 tiers (Basic / Standard / Premium) — the same work at different scale — and has a matching Fastwork listing with the same tiers and prices (except the E-Learning system, quoted by features). Talk scope with us before you order.",
+    th: "ทุกสินค้ามี 3 แพ็กเกจ (Basic / Standard / Premium) เป็นงานชนิดเดียวกัน ต่างกันที่ขนาดและปริมาณงาน และมีประกาศชื่อเดียวกันบน Fastwork ด้วยแพ็กเกจและราคาเดียวกัน (ยกเว้นระบบ E-Learning และระบบรับสมัครงาน ที่เสนอราคาตามฟีเจอร์) คุยขอบเขตกับเราก่อนสั่งซื้อได้เสมอ",
+    en: "Every product comes in 3 tiers (Basic / Standard / Premium) — the same work at different scale — and has a matching Fastwork listing with the same tiers and prices (except the E-Learning and recruitment systems, quoted by features). Talk scope with us before you order.",
   },
   from: { th: "เริ่มต้น", en: "From" },
   baht: { th: "฿", en: "THB " },
@@ -349,6 +350,60 @@ export const fwProducts: readonly FwProduct[] = [
       description: T("ระบบเตือนสัญญาและเอกสารหมดอายุผ่านอีเมลหรือ LINE 3 แพ็กเกจ เริ่มต้น 399 บาท เตือนหลายรอบ แยกผู้รับผิดชอบ มี Dashboard", "Expiry reminders by email or LINE in 3 tiers from THB 399 — multiple reminders, per-owner routing and a dashboard."),
     },
   },
+  // ───────────── 11. Recruitment system (quote-based, no starting price yet; not on Fastwork) ─────────────
+  {
+    slug: "recruit-system",
+    group: "hr-automation",
+    icon: "user",
+    name: T("ระบบรับสมัครงานออนไลน์ + หลังบ้าน HR", "Online recruitment system + HR back office"),
+    oneLiner: T(
+      "เว็บสมัครงานของบริษัทคุณ ผู้สมัครกรอกใบสมัครบนมือถือได้ครบ HR คัดกรอง นัดสัมภาษณ์ และดูรายงานการสรรหาได้ในที่เดียว",
+      "Your own careers site: candidates apply on their phone, and HR screens, books interviews and reads recruitment reports in one place.",
+    ),
+    forWho: T(
+      "ฝ่าย HR ที่รับใบสมัครจากหลายช่องทาง ต้องโทรนัดสัมภาษณ์เอง และอยากเห็นตัวเลขการสรรหาทุกเดือน",
+      "HR teams receiving applications from many channels, booking interviews by phone, and wanting monthly recruitment numbers.",
+    ),
+    popular: 1,
+    quote: {},
+    demoUrl: recruitDemoUrl,
+    tiers: [
+      { name: T("เริ่มต้น", "Starter"), price: 0, days: 0, revisions: 0, includesPrevious: false, items: [
+        ["เว็บสมัครงาน 1 ลิงก์รวมทุกตำแหน่ง ค้นหาตามหมวด จังหวัด สาขา", "One careers link for every opening, searchable by category, province and branch"],
+        ["ใบสมัคร 8 ขั้น ยินยอม PDPA ตัวช่วยกรอกที่อยู่ บันทึกร่างอัตโนมัติ", "8-step application with PDPA consent, address helper and auto-saved drafts"],
+        ["แนบรูปและเอกสาร ได้หมายเลขผู้สมัคร + อีเมลยืนยัน", "Photo and file uploads, applicant number + confirmation email"],
+        ["ผู้สมัครตรวจสถานะใบสมัครได้เอง", "Candidates check their own status"],
+        ["ข้อมูลเก็บใน Google Sheets และ Google Drive ของบริษัท", "Data kept in your company's Google Sheets and Google Drive"] ] },
+      { name: T("มาตรฐาน", "Standard"), price: 0, days: 0, revisions: 0, includesPrevious: true, items: [
+        ["หลังบ้าน HR ล็อกอินด้วย Gmail: Dashboard 30 / 60 วัน", "HR back office with Gmail sign-in: 30 / 60-day dashboard"],
+        ["คัดกรอง นัดสัมภาษณ์ ส่งอีเมล + คำเชิญ Google Calendar ผู้สมัครกดยืนยันนัดเอง", "Screening and interview booking with email + Google Calendar invite; candidates confirm online"],
+        ["บันทึกผลสัมภาษณ์ ยืนยันวันเริ่มงาน", "Interview results and start-date confirmation"],
+        ["รายงานสรุปการสรรหาว่าจ้าง + ใบสมัคร PDF พิมพ์ได้", "Recruitment summary report + printable PDF application"] ] },
+      { name: T("ตามความต้องการ", "Tailored"), price: 0, days: 0, revisions: 0, includesPrevious: true, items: [
+        ["ชื่อบริษัท โลโก้ ช่องทางติดต่อ และอีเมลผู้ส่งของบริษัทคุณ", "Your company name, logo, contacts and sender email"],
+        ["สิทธิ์ผู้ใช้ Admin / Recruiter แยกตามสาขา", "Admin / Recruiter roles split by branch"],
+        ["กันสแปม กันสมัครซ้ำ ลบข้อมูลตามระยะเวลา PDPA", "Spam and duplicate protection, PDPA retention clean-up"],
+        ["ปรับฟอร์มและขั้นตอนตามงานขององค์กร", "Form and steps shaped to your own process"] ] },
+    ],
+    excludes: T(
+      "ค่าโดเมนของบริษัท และบัญชี Google ที่ใช้เก็บข้อมูลและส่งอีเมล",
+      "Your company's domain name and the Google account used to store data and send email.",
+    ),
+    note: T(
+      "ราคาขึ้นอยู่กับฟีเจอร์และตัวเลือกที่องค์กรต้องการ ติดต่อเราเพื่อรับใบเสนอราคา · ทดลองใช้เดโมได้ฟรีก่อนตัดสินใจ (ข้อมูลในเดโมเป็นข้อมูลสมมติ)",
+      "Price depends on the features and options you need. Contact us for a quotation, and try the free demo first (the demo uses fictional data).",
+    ),
+    cover: "/catalog/recruit-cover.webp",
+    samples: ["/catalog/recruit-1.webp", "/catalog/recruit-2.webp", "/catalog/recruit-3.webp"],
+    related: ["logical-test", "disc-style", "probation"],
+    seo: {
+      title: T("ระบบรับสมัครงานออนไลน์ + หลังบ้าน HR นัดสัมภาษณ์ รายงานการสรรหา ทดลองฟรี", "Online recruitment system with HR back office: interviews, reports, free demo"),
+      description: T(
+        "เว็บสมัครงานของบริษัท ใบสมัครออนไลน์ 8 ขั้น PDPA หลังบ้าน HR คัดกรอง นัดสัมภาษณ์ผ่าน Google Calendar รายงานสรุปการสรรหา ใบสมัคร PDF ทดลองใช้เดโมฟรี",
+        "Company careers site with an 8-step online application, PDPA consent, an HR back office for screening, Google Calendar interviews, recruitment reports and PDF applications. Try the free demo.",
+      ),
+    },
+  },
   // ───────────── 7. Probation ─────────────
   {
     slug: "probation",
@@ -442,13 +497,22 @@ export function productsInGroup(group: GroupId) {
   return fwProducts.filter((product) => product.group === group);
 }
 
-export function fromPrice(product: FwProduct) {
+/** Starting price, or undefined for a quote-only product with no published starting price. */
+export function fromPrice(product: FwProduct): number | undefined {
   return product.quote ? product.quote.from : Math.min(...product.tiers.map((tier) => tier.price));
 }
 
 /** "/year" suffix for quote-based yearly products, empty otherwise. */
 export function pricePer(product: FwProduct, locale: "th" | "en") {
-  return product.quote ? product.quote.per[locale] : "";
+  return product.quote?.per?.[locale] ?? "";
+}
+
+/** Short price line for cards and links: "From ฿1,990" / "From ฿9,999/year" / "Ask us". */
+export function priceLine(product: FwProduct, locale: "th" | "en") {
+  const price = fromPrice(product);
+  return price === undefined
+    ? catalogCopy.quoteShort[locale]
+    : `${catalogCopy.from[locale]} ฿${formatPrice(price)}${pricePer(product, locale)}`;
 }
 
 export function formatPrice(value: number) {

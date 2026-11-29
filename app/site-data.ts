@@ -23,6 +23,8 @@ export const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://hr-solution
  * Switch to https://demo.hr-solution-service.com once the CNAME "demo" exists at Hostinger.
  */
 export const elearningDemoUrl = "https://hr-solution-demo.vercel.app";
+/** HR Solution Recruit demo (separate Vercel project `hrss-recruit-demo`, fictional data). */
+export const recruitDemoUrl = "https://hrss-recruit-demo.vercel.app";
 
 export const contact = {
   email: "touchwich.cha@gmail.com",
@@ -194,7 +196,8 @@ export const videos: readonly VideoItem[] = [
 /** Clips shown on the Training media page (the rest live on the channel). Resolved from `videoGroups`. */
 export const featuredVideoIds = {
   wide: ["Ycn8a4AeDCY", "mAt1oZ4j1nQ", "RWzfivHF0cg"],
-  tall: ["0T3cIlHFhcs", "Ek5T5TiNLhg", "xUx-B5UXwHc"],
+  // Vertical clips removed 2026-11-29 at the owner's request (2.6 equipment cleaning, floor slope, spot-the-mistake).
+  tall: [] as readonly string[],
 } as const;
 
 // Publish dates read from each watch page on 2026-10-28 (ISO date, converted to

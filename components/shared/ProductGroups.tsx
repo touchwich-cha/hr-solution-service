@@ -36,7 +36,7 @@ export function ProductGroups({ locale }: { locale: Locale }) {
                     ))}
                   </ul>
                   <span className="pg-more">
-                    {catalogCopy.from[locale]} {catalogCopy.baht[locale]}{formatPrice(fromPrice(product))} · {catalogCopy.see[locale]} →
+                    {catalogCopy.from[locale]} {catalogCopy.baht[locale]}{formatPrice(fromPrice(product) ?? 0)} · {catalogCopy.see[locale]} →
                   </span>
                 </div>
               </Link>
