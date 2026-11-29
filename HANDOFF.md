@@ -2,7 +2,7 @@
 
 > ไฟล์นี้ให้ AI / คนที่มารับงานต่ออ่านก่อนเริ่มทุกครั้ง แล้วค่อยอ่าน `AGENTS.md`
 > **27 พ.ย. 2569: โฟลเดอร์เว็บย้ายมาอยู่ `D:\00_HR_Solution_Service\04_Website\my-next-app` (เว็บคือส่วนหนึ่งของธุรกิจ) บริบทธุรกิจ/น้ำเสียง: `../../บริบทธุรกิจ_HR_Solution_Service.md`**
-> อัปเดตล่าสุด: **28 พ.ย. 2569** (เพิ่มสินค้าระบบ E-Learning + ปุ่มเดโม) · ก่อนหน้า 25 พ.ย. 2569 (redesign 2026 ขึ้น production แล้ว · ผูก domain hr-solution-service.com แล้ว)
+> อัปเดตล่าสุด: **29 พ.ย. 2569** (branch `feat/recruit-product`: สินค้าระบบรับสมัครงาน + ภาพสีจริง + ตัด 3 คลิป รอเจ้าของดู Preview) · ก่อนหน้า 28 พ.ย. 2569 (เพิ่มสินค้าระบบ E-Learning + ปุ่มเดโม) · ก่อนหน้า 25 พ.ย. 2569 (redesign 2026 ขึ้น production แล้ว · ผูก domain hr-solution-service.com แล้ว)
 > จบงานแต่ละครั้ง: แก้ส่วน "สถานะ" และ "งานค้าง" ในไฟล์นี้ แล้วใส่วันที่
 
 ## 1. ภาพรวม
@@ -27,6 +27,11 @@
 - ตรวจแล้ว: lint / tsc / build ผ่าน, ทุกหน้าตอบ 200 บน production, มือถือ 375px ไม่มีเลื่อนแนวนอน
 
 ## 3. งานค้าง (เรียงตามความสำคัญ)
+0. **รอเจ้าของดู Preview ก่อน merge (29/11/2569) branch `feat/recruit-product`**
+   - สินค้าใหม่ `recruit-system` (ระบบรับสมัครงาน HR Solution Recruit) กลุ่มระบบอัตโนมัติ ราคา "ติดต่อสอบถาม" ไม่มีราคาเริ่มต้น (`quote: {}` แสดงติดต่อสอบถามทุกจุด ใช้ `priceLine()`) · ปุ่มเดโม `recruitDemoUrl` = https://hrss-recruit-demo.vercel.app · ภาพ `public/catalog/recruit-*.webp` ถ่ายจากเดโมโหมด demo (ข้อมูลสมมติ)
+   - เอาฟิลเตอร์ขาวดำออกจากการ์ดวิดีโอและการ์ดสินค้า (ภาพสีจริงตลอด hover แค่ซูม) — เจ้าของไม่ชอบภาพเฉาที่มีสีเฉพาะตอนเอาเมาส์วาง
+   - ตัดคลิปแนวตั้ง 3 คลิปจากหน้าสื่ออบรม (`featuredVideoIds.tall` ว่าง) ตามที่เจ้าของสั่ง: GMP420 ข้อ 2.6, ความลาดเอียงของพื้น, ทายซิภาพนี้ผิดตรงไหน · ห้ามใส่กลับ
+   - เจ้าของตัดสินใจ: **ไม่โชว์ HR Ecosystem บนเว็บ** (29/11/2569)
 0. ✅ **ขึ้น production แล้ว 28/11/2569 (`01b1067`)** — 2 ข้อด้านล่างนี้เสร็จแล้ว ค้างแค่ DNS ชื่อ demo (ไม่บังคับ)
 0. **สินค้าใหม่ "ระบบ E-Learning สำหรับองค์กร" (`elearning-system`, 28/11/2569)** — ไม่มีบน Fastwork (เจ้าของสั่ง: ไม่ระบุราคาแพ็กเกจ "ติดต่อสอบถาม" ราคาตาม Feature/Option เริ่มต้น 9,999 บาท/ปี) · รองรับด้วยฟิลด์ `quote` + `demoUrl` ใน `FwProduct` (หน้าสินค้า/หน้ารวม/หน้าแรกแสดง "ติดต่อสอบถาม" แทนราคาแพ็กเกจ, ไม่มีปุ่ม/แถบ Fastwork) · ภาพ `public/catalog/elearning-*.webp` จากภาพหน้าจอเดโม (ข้อมูลสมมติ) · อยู่ branch เดียวกับปุ่มด้านล่าง
 0. **ปุ่ม "ทดลองใช้ระบบ E-Learning ฟรี" (28/11/2569)** — branch `feat/elearning-demo-button` (ปุ่มที่ 3 ใน hero หน้าแรก → `elearningDemoUrl` ใน `app/site-data.ts` = https://hr-solution-demo.vercel.app (เจ้าของเลือกใช้ลิงก์ vercel ไปก่อน 28/11), เปิดแท็บใหม่) · merge เข้า `main` แล้ว · ถ้าจะใช้ชื่อสวยภายหลัง: เพิ่ม DNS ที่ Hostinger CNAME `demo` → `802ca0d36974bcc4.vercel-dns-017.com` (เดโมอยู่โปรเจกต์ Vercel แยก `hr-solution-demo`, ใช้ได้แล้วที่ https://hr-solution-demo.vercel.app · โค้ดเดโมอยู่ `C:\Users\touch\Desktop\Project E-Learning`)
@@ -89,4 +94,5 @@ npx next start -p 3417   # ดูผลหลัง build ที่ http://local
 | 25/11/2569 | Merge ขึ้น production | `cbe102f` |
 | 25/11/2569 | ผูก domain hr-solution-service.com + ตั้ง NEXT_PUBLIC_SITE_URL · .vercel.app และ apex redirect 308 → www | (ตั้งค่าใน Hostinger/Vercel) |
 | 25/11/2569 | Google Search Console ยืนยันโดเมน + ส่ง sitemap (28 หน้า) | – |
+| 29/11/2569 | สินค้าระบบรับสมัครงาน + ภาพสีจริง + ตัด 3 คลิป (branch `feat/recruit-product`) | (ดู git log) |
 | 28/11/2569 | แก้ VideoObject `uploadDate` ให้มีเขตเวลา (+07:00) ตามที่ Search Console แจ้ง ใช้ `videoUploadDate()` ใน site-data.ts | (ดู git log) |

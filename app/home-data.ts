@@ -122,7 +122,7 @@ export const homeServices = {
     },
     {
       title: T("ระบบอัตโนมัติ", "Automation"),
-      items: [{ slug: "probation" }, { slug: "guard-system" }, { slug: "chatbot-faq" }, { slug: "doc-alert" }],
+      items: [{ slug: "recruit-system" }, { slug: "probation" }, { slug: "guard-system" }, { slug: "chatbot-faq" }, { slug: "doc-alert" }],
     },
   ] satisfies readonly { title: L; items: readonly ServiceItem[] }[],
 };

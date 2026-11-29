@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { pageSeo, type Locale } from "@/app/site-data";
-import { catalogCopy, catalogGroups, fastwork, formatPrice, fromPrice, getFwProduct, pricePer, type FwProduct } from "@/app/catalog-data";
+import { catalogCopy, catalogGroups, fastwork, formatPrice, fromPrice, getFwProduct, pricePer, priceLine, type FwProduct } from "@/app/catalog-data";
 import { breadcrumbJsonLd, serviceJsonLd } from "@/app/seo";
 import { JsonLd } from "@/components/shared/JsonLd";
 import { CtaBlock, FastworkBand } from "@/components/rd/Blocks";
@@ -30,10 +30,14 @@ export function FwProductPage({ locale, product }: { locale: Locale; product: Fw
             <h1 className="rd-pd-title">{product.name[locale]}</h1>
             <p className="rd-intro-body">{product.oneLiner[locale]}</p>
             <p className="rd-pd-who"><b className="rd-mono rd-acc">{catalogCopy.forWho[locale]}</b>{product.forWho[locale]}</p>
-            <div className="rd-pd-from">
-              <span className="rd-mono">{catalogCopy.from[locale]}</span>
-              <strong>฿{formatPrice(fromPrice(product))}{product.quote && <small>{pricePer(product, locale)}</small>}</strong>
-            </div>
+            {fromPrice(product) === undefined ? (
+              <div className="rd-pd-from"><strong>{catalogCopy.quoteShort[locale]}</strong></div>
+            ) : (
+              <div className="rd-pd-from">
+                <span className="rd-mono">{catalogCopy.from[locale]}</span>
+                <strong>฿{formatPrice(fromPrice(product) ?? 0)}{product.quote && <small>{pricePer(product, locale)}</small>}</strong>
+              </div>
+            )}
             {product.quote && <p className="rd-pd-quote rd-mono">{catalogCopy.quotePrice[locale]}</p>}
             <div className="rd-ctas">
               {product.demoUrl && <a className="rd-btn rd-btn-acc" href={product.demoUrl} target="_blank" rel="noopener">{catalogCopy.tryDemo[locale]} ↗</a>}
@@ -114,7 +118,7 @@ export function FwProductPage({ locale, product }: { locale: Locale; product: Fw
             {related.map((item) => (
               <Link key={item.slug} href={`/${locale}/products/${item.slug}`}>
                 <span>{item.name[locale]}</span>
-                <small className="rd-mono">{catalogCopy.from[locale]} ฿{formatPrice(fromPrice(item))}{pricePer(item, locale)}</small>
+                <small className="rd-mono">{priceLine(item, locale)}</small>
                 <span className="rd-circ sm" aria-hidden="true">↗</span>
               </Link>
             ))}

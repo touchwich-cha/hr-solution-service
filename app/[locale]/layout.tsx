@@ -44,7 +44,7 @@ const organizationJsonLd = {
     "@type": "Offer",
     url: `${siteUrl}/th/products/${product.slug}`,
     priceCurrency: "THB",
-    price: fromPrice(product),
+    ...(fromPrice(product) === undefined ? {} : { price: fromPrice(product) }),
     itemOffered: { "@type": "Service", name: product.name.th, description: product.oneLiner.th },
   })),
 };

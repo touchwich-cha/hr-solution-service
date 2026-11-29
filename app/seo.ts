@@ -33,7 +33,9 @@ export function serviceJsonLd(locale: Locale, product: FwProduct) {
     serviceType: catalogCopy.eyebrow[locale],
     provider: { "@type": "Organization", name: brand.name, url: siteUrl, email: contact.email },
     offers: product.quote
-      ? {
+      ? product.quote.from === undefined
+        ? { "@type": "Offer", priceCurrency: "THB", description: catalogCopy.quotePrice[locale] }
+        : {
           "@type": "Offer",
           priceCurrency: "THB",
           price: product.quote.from,
