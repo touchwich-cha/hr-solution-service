@@ -55,6 +55,7 @@
 - ใช้ตัวเลขจริงที่ตรวจได้เท่านั้น: 17 ปีในโรงงาน · Senior HR Manager 15+ ปี · องค์กร 1,000+ คน · ระบบที่ใช้จริง 15+ · วิทยากร GMP / ISO 9001/14001/45001 · n8n Certified
 - ไม่ระบุชื่อนายจ้าง · ภาพระบบภายในต้องเป็นภาพจำลอง ไม่ใช่หน้าจอจริงที่มีข้อมูลบริษัท
 - ช่องทางติดต่อที่โชว์: อีเมล `touchwich.cha@gmail.com` + QR LINE (`public/line-qr.jpg`) + โทร
+- LINE OA ID = `@575eylss` · `public/line-qr.jpg` (30/11/2569) เป็น QR ที่สร้างเองจาก `https://line.me/R/ti/p/%40575eylss` (สแกนได้ ตรวจแล้ว) ไม่ใช่ภาพที่ LINE ออกให้ · ถ้าได้ไฟล์ QR ตัวจริงจาก LINE OA Manager ให้วางทับไฟล์นี้
 - ไม่ใส่ช่อง YouTube "นิทานแสนสุข" บนเว็บธุรกิจ
 - เปลี่ยนราคา = แก้ที่ `app/catalog-data.ts` และบน Fastwork พร้อมกัน
 - ขึ้น production (push `main`) ต้องได้คำยืนยันจากเจ้าของก่อน · ทำงานบน branch แล้วส่ง Preview ให้ดู
@@ -98,3 +99,4 @@ npx next start -p 3417   # ดูผลหลัง build ที่ http://local
 | 25/11/2569 | Google Search Console ยืนยันโดเมน + ส่ง sitemap (28 หน้า) | – |
 | 29/11/2569 | สินค้าระบบรับสมัครงาน + ภาพสีจริง + ตัด 3 คลิป (branch `feat/recruit-product`) | (ดู git log) |
 | 28/11/2569 | แก้ VideoObject `uploadDate` ให้มีเขตเวลา (+07:00) ตามที่ Search Console แจ้ง ใช้ `videoUploadDate()` ใน site-data.ts | (ดู git log) |
+| 30/11/2569 | เปลี่ยน QR LINE เป็น `@575eylss` (QR สร้างเองจากลิงก์เพิ่มเพื่อน) | (ดู git log) |
