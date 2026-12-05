@@ -27,6 +27,11 @@
 - ตรวจแล้ว: lint / tsc / build ผ่าน, ทุกหน้าตอบ 200 บน production, มือถือ 375px ไม่มีเลื่อนแนวนอน
 
 ## 3. งานค้าง (เรียงตามความสำคัญ)
+0. **เครื่องมือฟรี "คำนวณวันครบทดลองงาน 119 วัน" (5/12/2569)** — branch `feat/probation-calculator` รอเจ้าของดู Preview แล้วอนุมัติ merge `main`
+   - URL `/th/tools/probation-calculator` (ภาษาไทยอย่างเดียว `/en` canonical ไป `/th` แบบบทความ) · ข้อมูล/FAQ/ข้อกฎหมาย `app/tools-data.ts` · ตัวคำนวณ `components/tools/ProbationCalculator.tsx` · หน้า `components/pages/ProbationToolPage.tsx` · CSS `.rd-calc*` ท้าย `app/redesign.css`
+   - กฎที่ใช้ (ตรวจกับตัวบท พ.ร.บ.คุ้มครองแรงงาน): วันที่ 1 = วันเข้างาน นับรวมวันหยุด/วันลา (ม.19) · ครบ 120 วันมีค่าชดเชย (ม.118(1)) · บอกเลิกเป็นหนังสือภายในวันจ่ายค่าจ้าง มีผลวันจ่ายถัดไป ทดลองงาน = สัญญาไม่มีกำหนดระยะเวลา (ม.17 ว.2) · ไม่บอก → ม.17/1 · จ้างเป็นช่วงๆ นับรวม (ม.20)
+   - ลิงก์เข้า: แถบบนหน้า `/th/articles` + sitemap · CTA ท้ายหน้าไปสินค้า `probation` · JSON-LD WebApplication + FAQPage
+   - ต่อยอดตามแผน `../SEO_แผนคำค้น_2569-12.md`: บทความ "แบบประเมินทดลองงาน 3 เดือน" + ไฟล์ฟรี ลิงก์มาที่เครื่องมือนี้
 0. ✅ **ขึ้น production แล้ว 29/11/2569 (merge `feat/recruit-product` → `main`, `1451653`)**
    - 29/11/2569: กรอบภาพปก/ภาพตัวอย่าง/การ์ดสินค้าเป็น 16:9 ทั้งหมด (เดิม 4:3 ตัดขอบภาพ) · ภาพสินค้าใหม่ต้องทำเป็น 16:9 เสมอ
    - เมนูเต็มจอ: ขนาดตัวอักษรคิดจากทั้งความกว้างและความสูงจอ (`min(7vw, 9vh)`) เพราะจอโน้ตบุ๊กเตี้ยเคยล้น
@@ -37,9 +42,12 @@
 0. ✅ **ขึ้น production แล้ว 28/11/2569 (`01b1067`)** — 2 ข้อด้านล่างนี้เสร็จแล้ว ค้างแค่ DNS ชื่อ demo (ไม่บังคับ)
 0. **สินค้าใหม่ "ระบบ E-Learning สำหรับองค์กร" (`elearning-system`, 28/11/2569)** — ไม่มีบน Fastwork (เจ้าของสั่ง: ไม่ระบุราคาแพ็กเกจ "ติดต่อสอบถาม" ราคาตาม Feature/Option เริ่มต้น 9,999 บาท/ปี) · รองรับด้วยฟิลด์ `quote` + `demoUrl` ใน `FwProduct` (หน้าสินค้า/หน้ารวม/หน้าแรกแสดง "ติดต่อสอบถาม" แทนราคาแพ็กเกจ, ไม่มีปุ่ม/แถบ Fastwork) · ภาพ `public/catalog/elearning-*.webp` จากภาพหน้าจอเดโม (ข้อมูลสมมติ) · อยู่ branch เดียวกับปุ่มด้านล่าง
 0. **ปุ่ม "ทดลองใช้ระบบ E-Learning ฟรี" (28/11/2569)** — branch `feat/elearning-demo-button` (ปุ่มที่ 3 ใน hero หน้าแรก → `elearningDemoUrl` ใน `app/site-data.ts` = https://hr-solution-demo.vercel.app (เจ้าของเลือกใช้ลิงก์ vercel ไปก่อน 28/11), เปิดแท็บใหม่) · merge เข้า `main` แล้ว · ถ้าจะใช้ชื่อสวยภายหลัง: เพิ่ม DNS ที่ Hostinger CNAME `demo` → `802ca0d36974bcc4.vercel-dns-017.com` (เดโมอยู่โปรเจกต์ Vercel แยก `hr-solution-demo`, ใช้ได้แล้วที่ https://hr-solution-demo.vercel.app · โค้ดเดโมอยู่ `C:\Users\touch\Desktop\Project E-Learning`)
-1. **Domain** — ✅ ผูกแล้ว 25/11/2569 · ⚠️ เจ้าของต้องกดยืนยันอีเมลจาก Hostinger ภายใน **9/12/2569** ไม่งั้นโดเมนถูกระงับ
+1. **Domain** — ✅ ผูกแล้ว 25/11/2569 · ✅ เจ้าของยืนยันอีเมล Hostinger แล้ว (แจ้ง 5/12/2569)
    - Google Search Console: property แบบ Domain `hr-solution-service.com` ยืนยันด้วย TXT ใน DNS Hostinger แล้ว (บัญชี Google ของเจ้าของ) · ส่ง sitemap แล้ว Google อ่านได้ 28 หน้า · **ห้ามลบ TXT google-site-verification**
+   - **ตรวจ 5/12/2569: ติด Google แล้ว** `site:hr-solution-service.com` ได้ ~38 รายการ (หน้าแรก สินค้า เกี่ยวกับ ติดต่อ บทความ ทั้ง TH/EN) ค้น "HR Solution Service สื่ออบรม 3D" ขึ้นอันดับ 1
+   - อีเมล GSC 30/11/2569 "หน้าที่มีการเปลี่ยนเส้นทาง" (Page with redirect) = **ปกติ ไม่ต้องแก้** คือ URL ที่ตั้งใจ redirect: `http://`, apex → www (308), `.vercel.app` → www (308), `/` → `/th` (307) · ทุกหน้าใน sitemap ตอบ 200 + canonical ตรงตัวเอง + `index, follow` · ถ้าอีเมลแจ้งเหตุผลอื่น (เช่น 404, noindex, Soft 404, "Crawled - not indexed") ค่อยตรวจใหม่
    - Bing Webmaster Tools: import จาก GSC แล้ว (บัญชี Google maizamag.cha@gmail.com, site https://hr-solution-service.com/) · ส่ง sitemap แล้ว · IndexNow key อยู่ที่ public/a891b8299439cdf08068ef509d14b9a5.txt (ห้ามลบ)
+   - **แผนคำค้น/บทความถัดไป: `../SEO_แผนคำค้น_2569-12.md`** (5/12/2569 จาก Google Autocomplete + ผลค้นหาจริง) เริ่มที่ "แบบประเมินทดลองงาน 3 เดือน" + ไฟล์ฟรี
    - บทความ (Thai) อยู่ที่ /th/articles · เพิ่มบทความที่ app/articles-data.ts (เฉพาะข้อเท็จจริงที่ตรวจกับต้นฉบับ) แล้ว sitemap อัปเดตเอง
    - ฟอนต์ self-host ด้วย fontsource (ห้ามกลับไปใช้ next/font/google เพราะ build บน Vercel เคยล้มเมื่อดึง Google Fonts ไม่ได้)
    - ยังไม่ได้: เปลี่ยนลิงก์เว็บใน YouTube/Facebook/TikTok/LINE OA/E-Book เป็นโดเมนใหม่

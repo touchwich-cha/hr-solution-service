@@ -33,6 +33,11 @@ export function ArticlesPage({ locale }: { locale: Locale }) {
       />
       <section className="rd-sec" style={{ paddingTop: 20 }}>
         <div className="rd-wrap">
+          <Link href={`/${locale}/tools/probation-calculator`} className="rd-art-cta" lang="th" style={{ marginBottom: 28 }}>
+            <span>เครื่องมือฟรี: คำนวณวันครบทดลองงาน 45 / 90 / 119 วัน และวันที่ต้องแจ้งถ้าไม่ผ่านทดลองงาน</span>
+            <b className="rd-mono">ใช้ฟรี</b>
+            <span className="rd-circ sm" aria-hidden="true">↗</span>
+          </Link>
           <div className="rd-alist">
             {articles.map((article, i) => (
               <Link key={article.slug} href={`/${locale}/articles/${article.slug}`} className="rd-acard rd-rv" lang="th">
