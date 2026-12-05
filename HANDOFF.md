@@ -27,7 +27,7 @@
 - ตรวจแล้ว: lint / tsc / build ผ่าน, ทุกหน้าตอบ 200 บน production, มือถือ 375px ไม่มีเลื่อนแนวนอน
 
 ## 3. งานค้าง (เรียงตามความสำคัญ)
-0. **เครื่องมือฟรี "คำนวณวันครบทดลองงาน 119 วัน" (5/12/2569)** — branch `feat/probation-calculator` รอเจ้าของดู Preview แล้วอนุมัติ merge `main`
+0. ✅ **ขึ้น production 5/12/2569 (merge `a49f323`): เครื่องมือฟรี "คำนวณวันครบทดลองงาน 119 วัน" + อีเมลบริษัท contact@ บนเว็บ** · ส่ง IndexNow แล้ว · ยังไม่ได้กด Request indexing ใน Search Console (เจ้าของทำเองได้)
    - URL `/th/tools/probation-calculator` (ภาษาไทยอย่างเดียว `/en` canonical ไป `/th` แบบบทความ) · ข้อมูล/FAQ/ข้อกฎหมาย `app/tools-data.ts` · ตัวคำนวณ `components/tools/ProbationCalculator.tsx` · หน้า `components/pages/ProbationToolPage.tsx` · CSS `.rd-calc*` ท้าย `app/redesign.css`
    - กฎที่ใช้ (ตรวจกับตัวบท พ.ร.บ.คุ้มครองแรงงาน): วันที่ 1 = วันเข้างาน นับรวมวันหยุด/วันลา (ม.19) · ครบ 120 วันมีค่าชดเชย (ม.118(1)) · บอกเลิกเป็นหนังสือภายในวันจ่ายค่าจ้าง มีผลวันจ่ายถัดไป ทดลองงาน = สัญญาไม่มีกำหนดระยะเวลา (ม.17 ว.2) · ไม่บอก → ม.17/1 · จ้างเป็นช่วงๆ นับรวม (ม.20)
    - ลิงก์เข้า: แถบบนหน้า `/th/articles` + sitemap · CTA ท้ายหน้าไปสินค้า `probation` · JSON-LD WebApplication + FAQPage
