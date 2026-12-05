@@ -116,7 +116,8 @@ body::after {
 .rd-nav.solid { background: rgba(11, 12, 14, .72); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border-color: var(--rd-line); }
 .rd-nav-in { display: flex; align-items: center; justify-content: space-between; height: 76px; gap: 18px; }
 .rd-logo { display: flex; align-items: center; gap: 10px; font-family: var(--font-display); font-weight: 700; font-size: 20px; letter-spacing: -.02em; color: var(--rd-text); }
-.rd-logo img { width: 34px; height: 34px; }
+/* Navy logo disappears on the black theme: sit it on a white disc with a thin gold ring (same as the portfolio PDF). */
+.rd-logo img { width: 42px; height: 42px; padding: 2px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 2px rgba(255, 200, 30, .7), 0 4px 14px rgba(0, 0, 0, .45); }
 .rd-logo b { color: var(--rd-acc); }
 .rd-nav-r { display: flex; align-items: center; gap: 22px; }
 .rd-clock { color: var(--rd-acc); font-family: var(--font-mono); font-size: 13px; letter-spacing: .06em; font-variant-numeric: tabular-nums; }
