@@ -12,6 +12,8 @@ import { getFwProduct } from "@/app/catalog-data";
 import { getArticle } from "@/app/articles-data";
 import { ArticlesPage } from "@/components/pages/ArticlesPage";
 import { ArticlePage } from "@/components/pages/ArticlePage";
+import { ProbationToolPage } from "@/components/pages/ProbationToolPage";
+import { probationTool } from "@/app/tools-data";
 
 // Top-level pages. Product pages live under /products/{slug}. Old URLs are redirected in next.config.ts.
 const pages = ["", "products", "training-media", "about", "contact", "articles"] as const;
@@ -23,12 +25,13 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const page = slug.join("/");
   const product = slug[0] === "products" && slug.length === 2 ? getFwProduct(slug[1]) : undefined;
   const article = slug[0] === "articles" && slug.length === 2 ? getArticle(slug[1]) : undefined;
+  const isTool = page === probationTool.path;
   const seo = product ? product.seo : pageSeo[page as PageKey];
   const path = page ? `/${page}` : "";
-  const title = article ? article.title : seo?.title[language] ?? brand.name;
-  const description = article ? article.description : seo?.description[language];
-  // Articles are written in Thai: the /en copies point to the Thai page so search engines index one version.
-  const isArticlePage = page === "articles" || Boolean(article);
+  const title = article ? article.title : isTool ? probationTool.title : seo?.title[language] ?? brand.name;
+  const description = article ? article.description : isTool ? probationTool.description : seo?.description[language];
+  // Articles and tools are written in Thai: the /en copies point to the Thai page so search engines index one version.
+  const isArticlePage = page === "articles" || Boolean(article) || isTool;
   const url = `${siteUrl}/${isArticlePage ? "th" : language}${path}`;
 
   if (isArticlePage) {
@@ -83,11 +86,13 @@ export default async function LocalizedPage({ params }: { params: Promise<{ loca
   const product = slug[0] === "products" && slug.length === 2 ? getFwProduct(slug[1]) : undefined;
   const article = slug[0] === "articles" && slug.length === 2 ? getArticle(slug[1]) : undefined;
   const isKnownPage = slug.length <= 1 && pages.includes(page as PageKey);
-  if (!isKnownPage && !product && !article) notFound();
+  const isTool = page === probationTool.path;
+  if (!isKnownPage && !product && !article && !isTool) notFound();
 
   const content =
     product ? <FwProductPage locale={locale} product={product} /> :
     article ? <ArticlePage locale={locale} article={article} /> :
+    isTool ? <ProbationToolPage locale={locale} /> :
     page === "articles" ? <ArticlesPage locale={locale} /> :
     page === "products" ? <ProductsHubPage locale={locale} /> :
     page === "training-media" ? <TrainingMediaPage locale={locale} /> :

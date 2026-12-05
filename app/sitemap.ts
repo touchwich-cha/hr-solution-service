@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { siteUpdated, siteUrl } from "@/app/site-data";
 import { fwProducts } from "@/app/catalog-data";
 import { articles } from "@/app/articles-data";
+import { probationTool } from "@/app/tools-data";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const locales = ["th", "en"] as const;
@@ -26,5 +27,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     changeFrequency: "monthly" as const,
     priority: page === "articles" ? 0.8 : 0.7,
   }));
-  return [...main, ...knowledge];
+  // Free tools are Thai-only too.
+  const tools = [{ url: urlFor("th", probationTool.path), lastModified: new Date("2026-12-05"), changeFrequency: "monthly" as const, priority: 0.8 }];
+  return [...main, ...knowledge, ...tools];
 }
