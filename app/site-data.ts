@@ -27,7 +27,7 @@ export const elearningDemoUrl = "https://hr-solution-demo.vercel.app";
 export const recruitDemoUrl = "https://hrss-recruit-demo.vercel.app";
 
 export const contact = {
-  email: "touchwich.cha@gmail.com",
+  email: "contact@hr-solution-service.com",
   phone: "+66818121311",
   phoneDisplay: "081-812-1311",
   hours: { th: "จ-ศ 09:00–18:00 น.", en: "Mon–Fri 09:00–18:00" },
